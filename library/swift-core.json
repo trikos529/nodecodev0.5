@@ -1,0 +1,529 @@
+{
+  "format": "nodecode-collection/1",
+  "id": "swift-core",
+  "name": "Swift Core",
+  "language": "swift",
+  "languageLabel": "Swift",
+  "extension": "swift",
+  "indent": "4",
+  "comment": "//",
+  "emptyBody": "",
+  "color": "#e0803f",
+  "description": "Official Swift language pack. Node ids match the other packs, so one graph can emit Swift through this collection.",
+  "categories": {
+    "Flow": "#4a7fd4",
+    "Loops": "#4a9f9f",
+    "Variables": "#8a8f4a",
+    "Output": "#c98a4a",
+    "Functions": "#a56ad6",
+    "Logic": "#c9a227",
+    "Values": "#6a9bd9",
+    "General": "#7d8fa8"
+  },
+  "nodes": [
+    {
+      "id": "if",
+      "label": "If",
+      "category": "Flow",
+      "kind": "statement",
+      "template": "if (${condition}) {\n@{body}\n}",
+      "fields": {
+        "condition": {
+          "label": "condition",
+          "ui": "text",
+          "type": "boolean",
+          "default": "true"
+        }
+      },
+      "notes": "Body accepts a statement chain."
+    },
+    {
+      "id": "ifElse",
+      "label": "If / else",
+      "category": "Flow",
+      "kind": "statement",
+      "template": "if (${condition}) {\n@{then}\n} else {\n@{else}\n}",
+      "fields": {
+        "condition": {
+          "label": "condition",
+          "ui": "text",
+          "type": "boolean",
+          "default": "true"
+        }
+      }
+    },
+    {
+      "id": "while",
+      "label": "While",
+      "category": "Loops",
+      "kind": "statement",
+      "template": "while (${condition}) {\n@{body}\n}",
+      "fields": {
+        "condition": {
+          "label": "condition",
+          "ui": "text",
+          "type": "boolean",
+          "default": "true"
+        }
+      }
+    },
+    {
+      "id": "forRange",
+      "label": "Repeat N",
+      "category": "Loops",
+      "kind": "statement",
+      "template": "for ${name} in 0..<${count} {\n@{body}\n}",
+      "fields": {
+        "name": {
+          "label": "name",
+          "ui": "text",
+          "type": "string",
+          "default": "i"
+        },
+        "count": {
+          "label": "count",
+          "ui": "text",
+          "type": "number",
+          "default": "3"
+        }
+      },
+      "notes": "Counts from 0 up to (not including) count."
+    },
+    {
+      "id": "forEach",
+      "label": "For each",
+      "category": "Loops",
+      "kind": "statement",
+      "template": "for (${item} in ${list}) {\n@{body}\n}",
+      "fields": {
+        "item": {
+          "label": "item",
+          "ui": "text",
+          "type": "string",
+          "default": "item"
+        },
+        "list": {
+          "label": "list",
+          "ui": "text",
+          "type": "list",
+          "default": "items"
+        }
+      }
+    },
+    {
+      "id": "break",
+      "label": "Break",
+      "category": "Loops",
+      "kind": "statement",
+      "template": "break"
+    },
+    {
+      "id": "continue",
+      "label": "Continue",
+      "category": "Loops",
+      "kind": "statement",
+      "template": "continue"
+    },
+    {
+      "id": "let",
+      "label": "Variable",
+      "category": "Variables",
+      "kind": "statement",
+      "template": "var ${name} = ${value}",
+      "fields": {
+        "name": {
+          "label": "name",
+          "ui": "text",
+          "type": "string",
+          "default": "x"
+        },
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "any",
+          "default": "0"
+        }
+      },
+      "notes": "Mutable local."
+    },
+    {
+      "id": "const",
+      "label": "Value",
+      "category": "Variables",
+      "kind": "statement",
+      "template": "let ${name} = ${value}",
+      "fields": {
+        "name": {
+          "label": "name",
+          "ui": "text",
+          "type": "string",
+          "default": "x"
+        },
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "any",
+          "default": "0"
+        }
+      },
+      "notes": "Immutable local."
+    },
+    {
+      "id": "assign",
+      "label": "Assign",
+      "category": "Variables",
+      "kind": "statement",
+      "template": "${target} = ${value}",
+      "fields": {
+        "target": {
+          "label": "target",
+          "ui": "text",
+          "type": "any",
+          "default": "x"
+        },
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "any",
+          "default": "0"
+        }
+      }
+    },
+    {
+      "id": "inc",
+      "label": "Increment",
+      "category": "Variables",
+      "kind": "statement",
+      "template": "${target} += 1",
+      "fields": {
+        "target": {
+          "label": "target",
+          "ui": "text",
+          "type": "any",
+          "default": "i"
+        }
+      }
+    },
+    {
+      "id": "log",
+      "label": "Print",
+      "category": "Output",
+      "kind": "statement",
+      "template": "print(${value})",
+      "fields": {
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "any",
+          "default": "\"hi\""
+        }
+      }
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "category": "Functions",
+      "kind": "statement",
+      "template": "return ${value?}",
+      "fields": {
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "any",
+          "default": ""
+        }
+      }
+    },
+    {
+      "id": "function",
+      "label": "Function",
+      "category": "Functions",
+      "kind": "statement",
+      "template": "func ${name}(${params?})${returnType?} {\n@{body}\n}",
+      "scope": "function",
+      "fields": {
+        "name": {
+          "label": "name",
+          "ui": "text",
+          "type": "string",
+          "default": "myFunction"
+        },
+        "params": {
+          "label": "params",
+          "ui": "text",
+          "type": "any",
+          "default": ""
+        },
+        "returnType": {
+          "label": "returnType",
+          "ui": "text",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "notes": "Own indent scope. Functions defined here are offered as callable nodes. Put the annotation in the return type field, e.g. \"-> Int\"."
+    },
+    {
+      "id": "call",
+      "label": "Call",
+      "category": "Functions",
+      "kind": "expression",
+      "template": "${callee}(${args?})",
+      "outputType": "any",
+      "fields": {
+        "callee": {
+          "label": "callee",
+          "ui": "text",
+          "type": "any",
+          "default": "fn"
+        },
+        "args": {
+          "label": "args",
+          "ui": "text",
+          "type": "any",
+          "default": ""
+        }
+      }
+    },
+    {
+      "id": "comment",
+      "label": "Comment",
+      "category": "General",
+      "kind": "statement",
+      "template": "// ${text?}",
+      "fields": {
+        "text": {
+          "label": "text",
+          "ui": "text",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    {
+      "id": "binary",
+      "label": "Binary op",
+      "category": "Logic",
+      "kind": "expression",
+      "template": "(${a} ${op} ${b})",
+      "outputType": "any",
+      "fields": {
+        "a": {
+          "label": "a",
+          "ui": "text",
+          "type": "any",
+          "default": "0"
+        },
+        "op": {
+          "label": "op",
+          "ui": "select",
+          "type": "any",
+          "default": "+",
+          "options": [
+            "+",
+            "-",
+            "*",
+            "/",
+            "%",
+            "==",
+            "!=",
+            "<",
+            ">",
+            "<=",
+            ">=",
+            "&&",
+            "||"
+          ]
+        },
+        "b": {
+          "label": "b",
+          "ui": "text",
+          "type": "any",
+          "default": "0"
+        }
+      }
+    },
+    {
+      "id": "unary",
+      "label": "Unary op",
+      "category": "Logic",
+      "kind": "expression",
+      "template": "(${op}${value})",
+      "outputType": "any",
+      "fields": {
+        "op": {
+          "label": "op",
+          "ui": "select",
+          "type": "any",
+          "default": "-",
+          "options": [
+            "-",
+            "!"
+          ]
+        },
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "any",
+          "default": "0"
+        }
+      }
+    },
+    {
+      "id": "ternary",
+      "label": "Conditional",
+      "category": "Logic",
+      "kind": "expression",
+      "template": "(${condition} ? ${a} : ${b})",
+      "outputType": "any",
+      "fields": {
+        "condition": {
+          "label": "condition",
+          "ui": "text",
+          "type": "boolean",
+          "default": "true"
+        },
+        "a": {
+          "label": "a",
+          "ui": "text",
+          "type": "any",
+          "default": "1"
+        },
+        "b": {
+          "label": "b",
+          "ui": "text",
+          "type": "any",
+          "default": "0"
+        }
+      }
+    },
+    {
+      "id": "identifier",
+      "label": "Identifier",
+      "category": "Values",
+      "kind": "expression",
+      "template": "${name}",
+      "outputType": "any",
+      "fields": {
+        "name": {
+          "label": "name",
+          "ui": "text",
+          "type": "string",
+          "default": "value"
+        }
+      }
+    },
+    {
+      "id": "number",
+      "label": "Number",
+      "category": "Values",
+      "kind": "expression",
+      "template": "${value}",
+      "outputType": "number",
+      "fields": {
+        "value": {
+          "label": "value",
+          "ui": "number",
+          "type": "number",
+          "default": "0"
+        }
+      }
+    },
+    {
+      "id": "string",
+      "label": "String",
+      "category": "Values",
+      "kind": "expression",
+      "template": "\"${value}\"",
+      "outputType": "string",
+      "fields": {
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "string",
+          "default": "text"
+        }
+      }
+    },
+    {
+      "id": "boolean",
+      "label": "Boolean",
+      "category": "Values",
+      "kind": "expression",
+      "template": "${value}",
+      "outputType": "boolean",
+      "fields": {
+        "value": {
+          "label": "value",
+          "ui": "select",
+          "type": "boolean",
+          "default": "false",
+          "options": [
+            "true",
+            "false"
+          ]
+        }
+      }
+    },
+    {
+      "id": "member",
+      "label": "Member",
+      "category": "Values",
+      "kind": "expression",
+      "template": "${object}.${property}",
+      "outputType": "any",
+      "fields": {
+        "object": {
+          "label": "object",
+          "ui": "text",
+          "type": "any",
+          "default": "object"
+        },
+        "property": {
+          "label": "property",
+          "ui": "text",
+          "type": "string",
+          "default": "property"
+        }
+      }
+    },
+    {
+      "id": "index",
+      "label": "Index",
+      "category": "Values",
+      "kind": "expression",
+      "template": "${object}[${index}]",
+      "outputType": "any",
+      "fields": {
+        "object": {
+          "label": "object",
+          "ui": "text",
+          "type": "any",
+          "default": "items"
+        },
+        "index": {
+          "label": "index",
+          "ui": "text",
+          "type": "number",
+          "default": "0"
+        }
+      }
+    },
+    {
+      "id": "array",
+      "label": "Array",
+      "category": "Values",
+      "kind": "expression",
+      "template": "[${items?}]",
+      "outputType": "list",
+      "fields": {
+        "items": {
+          "label": "items",
+          "ui": "text",
+          "type": "any",
+          "default": ""
+        }
+      }
+    }
+  ]
+}

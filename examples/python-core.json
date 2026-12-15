@@ -1,0 +1,358 @@
+{
+  "format": "nodecode-collection/1",
+  "id": "python-core",
+  "name": "Python Core (example)",
+  "language": "python",
+  "languageLabel": "Python",
+  "extension": "py",
+  "indent": "4",
+  "comment": "#",
+  "emptyBody": "pass",
+  "color": "#3f7fbf",
+  "description": "Optional example collection for Python. Import it from the Library section to prove the same graph model works with a language that uses colons, indentation and no braces.",
+  "categories": {
+    "Flow": "#3f7fbf",
+    "Loops": "#3f9f8f",
+    "Functions": "#9a6ac9",
+    "Classes": "#b05f7f",
+    "Variables": "#7f8f3f",
+    "Values": "#5f8fd0",
+    "Logic": "#b89b2a",
+    "Output": "#c07a3f"
+  },
+  "nodes": [
+    {
+      "id": "if",
+      "label": "If",
+      "category": "Flow",
+      "kind": "statement",
+      "template": "if ${condition}:\n@{body}",
+      "fields": {
+        "condition": {
+          "label": "condition",
+          "ui": "text",
+          "type": "boolean",
+          "default": "True"
+        }
+      },
+      "notes": "The colon lives in the template; the body slot is indented by the compiler."
+    },
+    {
+      "id": "elif",
+      "label": "Elif",
+      "category": "Flow",
+      "kind": "statement",
+      "template": "elif ${condition}:\n@{body}",
+      "fields": {
+        "condition": {
+          "label": "condition",
+          "ui": "text",
+          "type": "boolean",
+          "default": "True"
+        }
+      }
+    },
+    {
+      "id": "else",
+      "label": "Else",
+      "category": "Flow",
+      "kind": "statement",
+      "template": "else:\n@{body}"
+    },
+    {
+      "id": "forRange",
+      "label": "For · range",
+      "category": "Loops",
+      "kind": "statement",
+      "template": "for ${name} in range(${count}):\n@{body}",
+      "fields": {
+        "name": {
+          "label": "item",
+          "ui": "text",
+          "type": "string",
+          "default": "i"
+        },
+        "count": {
+          "label": "count",
+          "ui": "text",
+          "type": "number",
+          "default": "10"
+        }
+      }
+    },
+    {
+      "id": "while",
+      "label": "While",
+      "category": "Loops",
+      "kind": "statement",
+      "template": "while ${condition}:\n@{body}",
+      "fields": {
+        "condition": {
+          "label": "condition",
+          "ui": "text",
+          "type": "boolean",
+          "default": "True"
+        }
+      }
+    },
+    {
+      "id": "break",
+      "label": "Break",
+      "category": "Loops",
+      "kind": "statement",
+      "template": "break"
+    },
+    {
+      "id": "continue",
+      "label": "Continue",
+      "category": "Loops",
+      "kind": "statement",
+      "template": "continue"
+    },
+    {
+      "id": "def",
+      "label": "Function",
+      "category": "Functions",
+      "kind": "statement",
+      "template": "def ${name}(${params?})${returnType?}:\n@{body}",
+      "fields": {
+        "name": {
+          "label": "name",
+          "ui": "text",
+          "type": "string",
+          "default": "func"
+        },
+        "params": {
+          "label": "params",
+          "ui": "text",
+          "type": "string",
+          "default": ""
+        },
+        "returnType": {
+          "label": "return type",
+          "ui": "text",
+          "type": "string",
+          "default": ""
+        }
+      },
+      "notes": "Own indent scope. Functions defined here are offered as callable nodes. Put the annotation in the return type field, e.g. \"-> int\".",
+      "scope": "function"
+    },
+    {
+      "id": "return",
+      "label": "Return",
+      "category": "Functions",
+      "kind": "statement",
+      "template": "return ${value?}",
+      "fields": {
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "any",
+          "default": ""
+        }
+      },
+      "notes": "Optional value: an empty field compiles to a bare return."
+    },
+    {
+      "id": "class",
+      "label": "Class",
+      "category": "Classes",
+      "kind": "statement",
+      "template": "class ${name}(${base?}):\n@{body}",
+      "fields": {
+        "name": {
+          "label": "name",
+          "ui": "text",
+          "type": "string",
+          "default": "Thing"
+        },
+        "base": {
+          "label": "base",
+          "ui": "text",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    {
+      "id": "assignment",
+      "label": "Assign",
+      "category": "Variables",
+      "kind": "statement",
+      "template": "${target} = ${value}",
+      "fields": {
+        "target": {
+          "label": "target",
+          "ui": "text",
+          "type": "string",
+          "default": "x"
+        },
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "any",
+          "default": "0"
+        }
+      }
+    },
+    {
+      "id": "import",
+      "label": "Import",
+      "category": "Functions",
+      "kind": "statement",
+      "template": "import ${module}",
+      "fields": {
+        "module": {
+          "label": "module",
+          "ui": "text",
+          "type": "string",
+          "default": "os"
+        }
+      }
+    },
+    {
+      "id": "print",
+      "label": "Print",
+      "category": "Output",
+      "kind": "statement",
+      "template": "print(${value})",
+      "fields": {
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "any",
+          "default": "\"\""
+        }
+      }
+    },
+    {
+      "id": "comment",
+      "label": "Comment",
+      "category": "Output",
+      "kind": "statement",
+      "template": "# ${text?}",
+      "fields": {
+        "text": {
+          "label": "text",
+          "ui": "text",
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    {
+      "id": "pass",
+      "label": "Pass",
+      "category": "Flow",
+      "kind": "statement",
+      "template": "pass"
+    },
+    {
+      "id": "variable",
+      "label": "Variable",
+      "category": "Values",
+      "kind": "expression",
+      "outputType": "any",
+      "template": "${name}",
+      "fields": {
+        "name": {
+          "label": "name",
+          "ui": "text",
+          "type": "string",
+          "default": "value"
+        }
+      }
+    },
+    {
+      "id": "string",
+      "label": "String",
+      "category": "Values",
+      "kind": "expression",
+      "outputType": "string",
+      "template": "${value}",
+      "fields": {
+        "value": {
+          "label": "value",
+          "ui": "text",
+          "type": "string",
+          "default": "\"text\""
+        }
+      }
+    },
+    {
+      "id": "number",
+      "label": "Number",
+      "category": "Values",
+      "kind": "expression",
+      "outputType": "number",
+      "template": "${value}",
+      "fields": {
+        "value": {
+          "label": "value",
+          "ui": "number",
+          "type": "number",
+          "default": "0"
+        }
+      }
+    },
+    {
+      "id": "call",
+      "label": "Call",
+      "category": "Values",
+      "kind": "expression",
+      "outputType": "any",
+      "template": "${callee}(${args?})",
+      "fields": {
+        "callee": {
+          "label": "callee",
+          "ui": "text",
+          "type": "string",
+          "default": "func"
+        },
+        "args": {
+          "label": "args",
+          "ui": "text",
+          "type": "any",
+          "default": ""
+        }
+      }
+    },
+    {
+      "id": "compare",
+      "label": "Compare",
+      "category": "Logic",
+      "kind": "expression",
+      "outputType": "boolean",
+      "template": "${a} ${op} ${b}",
+      "fields": {
+        "a": {
+          "label": "a",
+          "ui": "text",
+          "type": "any",
+          "default": "a"
+        },
+        "op": {
+          "label": "op",
+          "ui": "select",
+          "type": "string",
+          "default": "==",
+          "options": [
+            "==",
+            "!=",
+            "<",
+            "<=",
+            ">",
+            ">="
+          ]
+        },
+        "b": {
+          "label": "b",
+          "ui": "text",
+          "type": "any",
+          "default": "b"
+        }
+      }
+    }
+  ]
+}

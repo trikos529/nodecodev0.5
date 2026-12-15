@@ -1,0 +1,231 @@
+{
+  "format": "nodecode-ir/1",
+  "graph": "main",
+  "language": "javascript",
+  "targets": [
+    "js-core"
+  ],
+  "collections": [
+    "js-core"
+  ],
+  "nodes": [
+    {
+      "id": "n_let",
+      "snippet": "js-core/let",
+      "x": 40,
+      "y": 50,
+      "values": {
+        "name": "greeting",
+        "value": "\"Hello\""
+      }
+    },
+    {
+      "id": "n_log",
+      "snippet": "js-core/log",
+      "x": 300,
+      "y": 50,
+      "values": {
+        "value": "greeting"
+      }
+    },
+    {
+      "id": "n_if",
+      "snippet": "js-core/if",
+      "x": 560,
+      "y": 50,
+      "values": {
+        "condition": "count > 3"
+      }
+    },
+    {
+      "id": "n_for",
+      "snippet": "js-core/for",
+      "x": 820,
+      "y": 50,
+      "values": {
+        "init": "i = 0",
+        "condition": "i < 3",
+        "step": "i++"
+      }
+    },
+    {
+      "id": "n_log_big",
+      "snippet": "js-core/log",
+      "x": 780,
+      "y": 260,
+      "values": {
+        "value": "\"count is big\""
+      }
+    },
+    {
+      "id": "n_log_i",
+      "snippet": "js-core/log",
+      "x": 1040,
+      "y": 260,
+      "values": {
+        "value": "i"
+      }
+    },
+    {
+      "id": "n_id_greeting",
+      "snippet": "js-core/identifier",
+      "x": 300,
+      "y": 175,
+      "values": {
+        "name": "greeting"
+      }
+    },
+    {
+      "id": "n_gt",
+      "snippet": "js-core/binary",
+      "x": 560,
+      "y": 330,
+      "values": {
+        "a": "0",
+        "op": ">",
+        "b": "0"
+      }
+    },
+    {
+      "id": "n_id_count",
+      "snippet": "js-core/identifier",
+      "x": 300,
+      "y": 410,
+      "values": {
+        "name": "count"
+      }
+    },
+    {
+      "id": "n_num3",
+      "snippet": "js-core/number",
+      "x": 300,
+      "y": 495,
+      "values": {
+        "value": "3"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": {
+        "node": "n_let",
+        "pin": "exec"
+      },
+      "to": {
+        "node": "n_log",
+        "pin": "exec"
+      }
+    },
+    {
+      "id": "e2",
+      "from": {
+        "node": "n_id_greeting",
+        "pin": "out"
+      },
+      "to": {
+        "node": "n_log",
+        "pin": "value:value"
+      }
+    },
+    {
+      "id": "e3",
+      "from": {
+        "node": "n_log",
+        "pin": "exec"
+      },
+      "to": {
+        "node": "n_if",
+        "pin": "exec"
+      }
+    },
+    {
+      "id": "e4",
+      "from": {
+        "node": "n_if",
+        "pin": "body:body"
+      },
+      "to": {
+        "node": "n_log_big",
+        "pin": "exec"
+      }
+    },
+    {
+      "id": "e5",
+      "from": {
+        "node": "n_if",
+        "pin": "exec"
+      },
+      "to": {
+        "node": "n_for",
+        "pin": "exec"
+      }
+    },
+    {
+      "id": "e6",
+      "from": {
+        "node": "n_for",
+        "pin": "body:body"
+      },
+      "to": {
+        "node": "n_log_i",
+        "pin": "exec"
+      }
+    },
+    {
+      "id": "e7",
+      "from": {
+        "node": "n_id_count",
+        "pin": "out"
+      },
+      "to": {
+        "node": "n_gt",
+        "pin": "value:a"
+      }
+    },
+    {
+      "id": "e8",
+      "from": {
+        "node": "n_num3",
+        "pin": "out"
+      },
+      "to": {
+        "node": "n_gt",
+        "pin": "value:b"
+      }
+    },
+    {
+      "id": "e9",
+      "from": {
+        "node": "n_gt",
+        "pin": "out"
+      },
+      "to": {
+        "node": "n_if",
+        "pin": "value:condition"
+      }
+    }
+  ],
+  "view": {
+    "x": 90,
+    "y": 70,
+    "zoom": 1
+  },
+  "output": {
+    "path": "src/main.js",
+    "hash": "fnv1a64:5f7d3f1a855c6f23",
+    "generatedAt": "2026-12-12T15:04:38.276Z",
+    "targets": [
+      {
+        "collection": "js-core",
+        "language": "javascript",
+        "languageLabel": "JavaScript",
+        "extension": "js",
+        "path": "src/main.js",
+        "hash": "fnv1a64:5f7d3f1a855c6f23",
+        "generatedAt": "2026-12-12T15:04:38.276Z"
+      }
+    ]
+  },
+  "codeOverride": false
+}
