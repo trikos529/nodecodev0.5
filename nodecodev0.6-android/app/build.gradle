@@ -1,0 +1,38 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.nodecode.studio'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.nodecode.studio"
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName "0.6.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main {
+            /* Bundle the sibling nodecodev0.6 web app directly as assets. */
+            assets.srcDirs = [file("${rootDir}/../nodecodev0.6")]
+        }
+    }
+}
+
+dependencies {
+}

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
+<meta name="theme-color" content="#161719">
+<title>NodeCode Studio v0.6</title>
+<meta name="description" content="Node graph editor for structured code with a marker-based custom node maker, repo-mirrored graph JSON and AI-built collections.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161719'/%3E%3Ccircle cx='11' cy='11' r='4' fill='%234d9fff'/%3E%3Ccircle cx='21' cy='21' r='4' fill='%23ff8a3d'/%3E%3Cpath d='M11 15v3a3 3 0 0 0 3 3h3' stroke='%23bfc4c9' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></symbol>
+  <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 15v4a2 2 0 002 2h12a2 2 0 002-2v-4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></symbol>
+  <symbol id="i-node" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="5" rx="1"/><rect x="13" y="15" width="8" height="5" rx="1"/><path d="M7 9v4h10v2"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 000 12h3"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="M13 6l4 4"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="M5 19L16 8M14 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1zM19 13l.7 1.8L21.5 15l-1.8.7L19 17.5l-.7-1.8L16.5 15l1.8-.7z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+</svg>
+
+<div id="app" class="app">
+  <header class="topbar">
+    <button class="icon-btn" id="btn-sidebar" aria-label="Toggle sidebar" title="Sidebar">
+      <svg><use href="#i-menu"/></svg>
+    </button>
+    <div class="brand" aria-label="NodeCode Studio">
+      <span class="brand-mark" aria-hidden="true">◈</span>
+      <span class="brand-name">NodeCode</span>
+    </div>
+    <nav class="main-tabs" id="main-tabs" aria-label="Views">
+      <button class="main-tab" data-view="projects" aria-current="true">Projects</button>
+      <button class="main-tab" data-view="maker">Node Maker</button>
+      <button class="main-tab" data-view="workspace" id="tab-workspace" disabled>Workspace</button>
+    </nav>
+    <div class="crumb" id="crumb">No project</div>
+    <nav class="doc-tabs" id="tabs" aria-label="Graph files"></nav>
+    <div class="spacer"></div>
+    <button class="btn btn-primary" id="btn-add" disabled>
+      <svg><use href="#i-plus"/></svg><span>Add node</span>
+    </button>
+    <button class="icon-btn" id="btn-fit" title="Frame graph" aria-label="Frame graph" disabled>
+      <svg><use href="#i-fit"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-code" title="Toggle code panel" aria-label="Toggle code panel">
+      <svg><use href="#i-code"/></svg>
+    </button>
+    <button class="icon-btn" id="btn-export" title="Export project" aria-label="Export project" disabled>
+      <svg><use href="#i-export"/></svg>
+    </button>
+    <span class="save-state" id="save-state" data-state="idle">—</span>
+  </header>
+
+  <div class="views" id="views">
+    <div id="view-projects" class="view">
+      <div class="start-screen" id="start-screen"></div>
+    </div>
+
+    <div id="view-workspace" class="workspace" hidden>
+      <aside class="sidebar" id="sidebar">
+        <div class="side-head">
+          <span>Project</span>
+          <button class="icon-btn sm" id="btn-projects" title="All projects" aria-label="All projects">
+            <svg><use href="#i-folder"/></svg>
+          </button>
+        </div>
+        <div class="side-body">
+          <section class="side-sec" data-sec="files">
+            <button class="sec-head" data-toggle="files" aria-expanded="true">
+              <svg class="chev"><use href="#i-chevron"/></svg><span>Files</span>
+              <span class="sec-count" id="files-count">0</span>
+            </button>
+            <div class="sec-body" id="files-body">
+              <div class="file-list" id="file-list"></div>
+              <button class="ghost-row" id="btn-new-file">
+                <svg><use href="#i-plus"/></svg><span>New graph file</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="side-sec" data-sec="languages">
+            <button class="sec-head" data-toggle="languages" aria-expanded="true">
+              <svg class="chev"><use href="#i-chevron"/></svg><span>Languages</span>
+              <span class="sec-count" id="language-count">0</span>
+            </button>
+            <div class="sec-body" id="languages-body">
+              <div id="language-list" class="language-list"></div>
+              <div class="side-note" id="language-note">Pick up to two language packs. The first one is primary; every graph then emits one file per target.</div>
+            </div>
+          </section>
+
+          <section class="side-sec" data-sec="collections">
+            <button class="sec-head" data-toggle="collections" aria-expanded="true">
+              <svg class="chev"><use href="#i-chevron"/></svg><span>Collections</span>
+              <span class="sec-count" id="library-count">0</span>
+            </button>
+            <div class="sec-body" id="library-body">
+              <label class="search-row">
+                <svg><use href="#i-search"/></svg>
+                <input type="search" id="palette-search" placeholder="Search names, aliases, nodes" autocomplete="off" spellcheck="false">
+              </label>
+              <div id="function-list" class="function-list"></div>
+              <div id="library-list" class="library-list"></div>
+              <button class="ghost-row" id="btn-ai-collection">
+                <svg><use href="#i-wand"/></svg><span>Make collection with AI…</span>
+              </button>
+              <button class="ghost-row" id="btn-import-collection">
+                <svg><use href="#i-import"/></svg><span>Import collection…</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <main class="stage" id="stage">
+        <div class="viewport" id="viewport" tabindex="0" aria-label="Node graph canvas">
+          <div class="world" id="world">
+            <svg class="wires" id="wires" aria-hidden="true"></svg>
+            <div class="nodes" id="nodes"></div>
+          </div>
+          <div class="canvas-hint" id="canvas-hint">
+            Drag from a pin to connect · Wheel or pinch to zoom · Drag empty space to pan
+          </div>
+          <div class="canvas-hud">
+            <button class="icon-btn sm" id="btn-zoom-out" aria-label="Zoom out"><svg><use href="#i-minus"/></svg></button>
+            <span id="zoom-label">100%</span>
+            <button class="icon-btn sm" id="btn-zoom-in" aria-label="Zoom in"><svg><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+      </main>
+
+      <aside class="code-dock" id="code-dock" hidden>
+        <header class="dock-head">
+          <div class="dock-title">
+            <svg><use href="#i-code"/></svg>
+            <div class="dock-file">
+              <span id="code-path">—</span>
+              <span class="dock-badge" id="code-hash" title="Output hash recorded in the IR">—</span>
+            </div>
+            <select id="code-lang" class="dock-lang" aria-label="Output language" hidden></select>
+          </div>
+          <div class="dock-actions">
+            <button class="icon-btn sm" id="btn-edit-code" title="Edit code (parameters sync back to nodes)" aria-label="Edit code">
+              <svg><use href="#i-edit"/></svg>
+            </button>
+            <button class="icon-btn sm" id="btn-rebuild" title="Regenerate code from graph" aria-label="Regenerate code">
+              <svg><use href="#i-undo"/></svg>
+            </button>
+            <button class="icon-btn sm" id="btn-copy-code" title="Copy code" aria-label="Copy code">
+              <svg><use href="#i-copy"/></svg>
+            </button>
+            <button class="icon-btn sm" id="btn-download-code" title="Download code" aria-label="Download code">
+              <svg><use href="#i-export"/></svg>
+            </button>
+            <button class="icon-btn sm" id="btn-close-code" title="Close" aria-label="Close code panel">
+              <svg><use href="#i-x"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="code-banner" id="code-banner" hidden></div>
+        <div class="compile-errors" id="compile-errors" hidden></div>
+        <pre class="code-pre" id="code-pre"><code id="code-text"></code></pre>
+        <textarea class="code-editor" id="code-editor" spellcheck="false" hidden></textarea>
+        <div class="dock-foot">
+          <span id="code-stats">0 lines</span>
+          <span class="muted" id="code-foot-note">dual source · hash checked</span>
+        </div>
+      </aside>
+    </div>
+
+    <section id="view-maker" class="view" hidden>
+      <div class="maker-bar">
+        <span class="maker-title">Node Maker</span>
+        <select id="maker-language" class="maker-select" aria-label="Language"></select>
+        <button class="btn btn-ghost" id="maker-sample" title="Load a marker example">Sample</button>
+        <button class="btn btn-ghost" id="maker-open" title="Edit an existing node">Load node…</button>
+        <span class="grow"></span>
+        <button class="btn btn-ghost" id="maker-mark-node" title="Wrap the selection in @node / @end">Mark node</button>
+        <button class="btn btn-ghost" id="maker-mark-field" title="Replace the selection with ${field}">Mark field</button>
+        <button class="btn btn-ghost" id="maker-mark-body" title="Insert an @body line">Mark body</button>
+        <button class="btn btn-ghost" id="maker-clear" title="Clear the editor">Clear</button>
+        <button class="btn" id="maker-ai"><svg><use href="#i-wand"/></svg><span>AI collection</span></button>
+      </div>
+      <div class="maker-split">
+        <div class="maker-pane left">
+          <div class="pane-head">
+            <span id="maker-file">node.txt</span>
+            <span class="grow"></span>
+            <span id="maker-pos">Ln 1</span>
+          </div>
+          <div class="editor-wrap">
+            <div class="gutter" id="maker-gutter">1</div>
+            <textarea id="maker-code" class="maker-code" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Node source with markers"></textarea>
+          </div>
+          <div class="maker-fields" id="maker-fields"></div>
+        </div>
+        <div class="maker-pane">
+          <div class="pane-head">
+            <span>Live preview</span>
+            <span class="grow"></span>
+            <span id="maker-status"></span>
+          </div>
+          <div class="maker-preview">
+            <div class="preview-stage" id="maker-preview"></div>
+            <div class="preview-meta" id="maker-meta"></div>
+            <div class="preview-json" id="maker-json"></div>
+          </div>
+          <div class="maker-save">
+            <div class="row">
+              <select id="maker-target" class="maker-select" aria-label="Target collection"></select>
+              <input id="maker-new-collection" type="text" placeholder="New collection name" aria-label="New collection name">
+              <button class="btn" id="maker-save-existing">Add to collection</button>
+              <button class="btn btn-primary" id="maker-save-new">Create collection</button>
+            </div>
+            <div class="maker-hint" id="maker-save-hint">Markers: <code>@node id | Label</code>, <code>@alias print</code>, <code>${value}</code> fields, <code>@{body}</code> body, <code>@end</code>.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="statusbar">
+    <span id="status-hint">Space + drag to pan · Del to delete · Ctrl+Z undo</span>
+    <span class="spacer"></span>
+    <span id="stat-nodes">0 nodes</span>
+    <span id="stat-edges">0 links</span>
+    <span id="stat-zoom">100%</span>
+  </footer>
+</div>
+
+<div class="toast-host" id="toast-host" role="status" aria-live="polite"></div>
+<div class="layer" id="layer" hidden></div>
+<div class="modal-root" id="modal-root" hidden></div>
+<input type="file" id="file-import" accept=".json,application/json" hidden>
+
+<script>
+/* Boot diagnostics: surface hard failures even if the UI never initialises. */
+(function () {
+  var log = [];
+  function report(msg) {
+    log.push(msg);
+    document.documentElement.setAttribute('data-boot-error', log.join(' | '));
+    try { console.error('[boot]', msg); } catch (e) {}
+  }
+  window.addEventListener('error', function (e) {
+    report((e.message || 'script error') + ' @ ' + (e.filename || '?') + ':' + (e.lineno || 0));
+  });
+  window.addEventListener('unhandledrejection', function (e) {
+    var r = e.reason;
+    report('unhandled rejection: ' + (r && (r.stack || r.message) || r));
+  });
+  window.__ncBootError = report;
+})();
+</script>
+<script src="js/library-seed.js"></script>
+<script src="js/core.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/model.js"></script>
+<script src="js/compile.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/canvas.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/nodemaker.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
