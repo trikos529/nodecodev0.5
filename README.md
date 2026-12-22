@@ -3,7 +3,7 @@
 A browser-based node graph editor that compiles graphs into structured source
 code. This is the v0.6 line of [trikos529/nodecodev0.5](https://github.com/trikos529/nodecodev0.5),
 rebuilt as a static zero-dependency web app with a Plasticity-inspired dark
-interface and three new capabilities:
+interface and these capabilities:
 
 - **Node Maker** — mark up real code with comment markers and watch a live node
   preview (and the exact JSON that will be stored) before saving.
@@ -19,43 +19,75 @@ interface and three new capabilities:
 - **AI collections** — describe a pack in plain words; offline mode curates
   from installed packs, or configure an OpenAI-compatible endpoint to generate
   brand-new templates.
+- **Android app** — a WebView wrapper that bundles the same web app offline.
 
-## Run
+## Download the Android APK
 
-It is a static site. Serve the folder over HTTP for OPFS storage:
+[**NodeCodeStudio-v0.6.0.apk**](NodeCodeStudio-v0.6.0.apk) — debug-signed,
+installable on Android 7.0+ (min SDK 24, target SDK 34). Copy it to your phone
+and open it (allow installing unknown apps for your file manager), or install
+with `adb install -r NodeCodeStudio-v0.6.0.apk`.
+
+## Run the web version
+
+It is a static site. Serve the folder over HTTP for OPFS storage.
+
+### Linux
 
 ```bash
 cd nodecodev0.6
-./launch.sh          # Linux: starts the server and opens the default browser
-# or: bash serve.sh  # headless server only, runs python3 -m http.server 8000
+./launch.sh          # starts the server and opens the default browser
+# optional custom port: ./launch.sh 9000
+```
+
+For a headless server only:
+
+```bash
+cd nodecodev0.6
+bash serve.sh        # runs python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-On Windows, double-click `launch.bat` (or run it from `cmd`) to start the
-server on port 8000 and open the browser. Both launch scripts accept an
-optional port argument, e.g. `./launch.sh 9000` or `launch.bat 9000`, and fall
-back between Python and Node.js if one is unavailable.
+### Windows
 
-Opening `index.html` from `file://` also works: storage falls back to
-IndexedDB (or memory as a last resort), and Export still writes a real zip.
+Double-click `nodecodev0.6\launch.bat` (or run it from `cmd`). It starts the
+server on port 8000 and opens the browser; pass a port if needed:
+`launch.bat 9000`. Both launch scripts fall back between Python and Node.js if
+one is unavailable.
 
-## Layout
+Opening `nodecodev0.6/index.html` from `file://` also works: storage falls back
+to IndexedDB (or memory as a last resort), and Export still writes a real zip.
+
+## Repository layout
 
 ```
-index.html          shell + script order
-css/app.css         Plasticity-style theme
-js/library-seed.js  seed collections (JS, C++, Python, Kotlin, Swift) + demo graph
-js/core.js          utilities: slug, fnv1a64, diff, zip, toasts
-js/storage.js       OPFS / IndexedDB / memory store + repo-mirrored paths
-js/model.js         template grammar, pins, collections, IR
-js/compile.js       graph -> code (one or two language targets)
-js/sync.js          code -> node parameter sync
-js/canvas.js        DOM/SVG graph canvas (pan, zoom, pinch, wires)
-js/ui.js            top tabs, sidebar, palette, code dock, menus/modals
-js/nodemaker.js     @node marker authoring + live preview + save
-js/ai.js            AI collection prompt, offline + remote generation
-js/main.js          controller: projects, graphs, save, undo, export
+README.md                 this file (top-level docs)
+NodeCodeStudio-v0.6.0.apk prebuilt Android APK
+nodecodev0.6/             web app
+  index.html              shell + script order
+  css/app.css             Plasticity-style theme
+  js/library-seed.js      seed collections (JS, C++, Python, Kotlin, Swift) + demo graph
+  js/core.js              utilities: slug, fnv1a64, diff, zip, toasts
+  js/storage.js           OPFS / IndexedDB / memory store + repo-mirrored paths
+  js/model.js             template grammar, pins, collections, IR
+  js/compile.js           graph -> code (one or two language targets)
+  js/sync.js              code -> node parameter sync
+  js/canvas.js            DOM/SVG graph canvas (pan, zoom, pinch, wires)
+  js/ui.js                top tabs, sidebar, palette, code dock, menus/modals
+  js/nodemaker.js         @node marker authoring + live preview + save
+  js/ai.js                AI collection prompt, offline + remote generation
+  js/main.js              controller: projects, graphs, save, undo, export
+  launch.sh               Linux launcher (server + browser)
+  launch.bat              Windows launcher (server + browser)
+  serve.sh                headless server helper
+nodecodev0.6-android/     Android WebView wrapper project
+  app/build.gradle        bundles ../nodecodev0.6 as app assets
+  app/src/main/...        MainActivity + manifest + resources
 ```
+
+Keep `nodecodev0.6/` and `nodecodev0.6-android/` as siblings — `app/build.gradle`
+adds `../nodecodev0.6` as an assets source directory, so edits to the web app are
+picked up automatically on the next Android build.
 
 ## Storage layout
 
@@ -125,13 +157,44 @@ description. Expand **AI endpoint settings** to use any OpenAI-compatible
 **Copy prompt** for pasting into a chat. Generated JSON can be edited before
 saving.
 
-## Android APK wrapper
+## Build the Android APK yourself
 
-`nodecodev0.6-android/` is a ready-to-build Android WebView project that bundles
-this web app. It cannot be compiled into a signed APK in the authoring
-environment (no Android SDK), but opens directly in Android Studio or builds
-with Gradle 8.7+ — see `nodecodev0.6-android/README.md`. Keep the two folders as
-siblings so the Gradle assets source path resolves.
+Requirements: JDK 17 and either Android Studio (Ladybug or newer) or Gradle 8.7+
+with Android SDK Platform 35 installed.
+
+The Gradle wrapper JAR is not included in this source tree. Generate it once,
+then build:
+
+```bash
+cd nodecodev0.6-android
+gradle wrapper --gradle-version 8.7
+./gradlew assembleDebug
+# APK: app/build/outputs/apk/debug/app-debug.apk
+```
+
+If you already have Gradle 8.7+ installed you can also just run
+`gradle assembleDebug`. Or open `nodecodev0.6-android` in Android Studio and use
+**Build → Build App Bundle(s) / APK(s) → Build APK(s)**.
+
+Install on a connected device:
+
+```bash
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+```
+
+## App details
+
+- Package: `com.nodecode.studio`
+- Version: `0.6.0` (versionCode 1)
+- Min SDK: 24 (Android 7.0)
+- Target SDK: 34
+- Compile SDK: 35
+- No third-party Android dependencies (uses only the platform `WebView`).
+- The wrapper serves bundled assets from
+  `https://appassets.androidplatform.net/assets/index.html` so OPFS/IndexedDB
+  work normally, provides `window.NodeCodeAndroid.saveBlob(...)` to save exports
+  to `Downloads/NodeCode/`, supports file picker imports, and opens external
+  links in the system browser.
 
 ## Notes
 
