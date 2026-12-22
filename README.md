@@ -1,7 +1,7 @@
 # NodeCode Studio v0.6
 
 A browser-based node graph editor that compiles graphs into structured source
-code. This is the v0.6 line of [trikos529/nodecodev0.5](https://github.com/trikos529/nodecodev0.5),
+code. This is the v0.6 line of [trikos529/nodecodev0.5](https://github.com/trikos529/nodecodev0.6),
 rebuilt as a static zero-dependency web app with a Plasticity-inspired dark
 interface and these capabilities:
 
